@@ -20,6 +20,29 @@
   var DURACION_MS = 30 * 24 * 60 * 60 * 1000;
   var WHATSAPP = /^https?:\/\/(wa\.me|api\.whatsapp\.com|(www\.)?whatsapp\.com)\//i;
 
+
+  // Google Ads: medir únicamente clics en enlaces de WhatsApp.
+  if (!window.lpcGoogleAdsTracking) {
+    window.lpcGoogleAdsTracking = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', 'AW-18597236253');
+    var googleTag = document.createElement('script');
+    googleTag.async = true;
+    googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18597236253';
+    document.head.appendChild(googleTag);
+    document.addEventListener('click', function (event) {
+      var target = event.target;
+      var link = target && target.closest ? target.closest('a[href]') : null;
+      if (!link || !WHATSAPP.test(link.href)) return;
+      window.gtag('event', 'conversion', {
+        send_to: 'AW-18597236253/vthLCKDkq8EdEJ2c7aNF',
+        transport_type: 'beacon'
+      });
+    }, true);
+  }
+
   // "IG" o "FB" si la visita viene de esas redes, "OTRO" si trae otra
   // utm_source (otra campaña) y "" si no se sabe de dónde viene.
   function origenDeEstaVisita() {
