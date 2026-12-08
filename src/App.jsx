@@ -47,14 +47,14 @@ const services = [
 ];
 
 const problems = [
-  { num: "01", title: "Despido injustificado en el sector privado" },
-  { num: "02", title: "No renovación arbitraria de contrata" },
+  { num: "01", title: "Despido injustificado en el sector privado", href: "/despidos" },
+  { num: "02", title: "No renovación arbitraria de contrata", href: "/no-renovacion" },
   { num: "03", title: "Honorario municipal que encubre relación laboral" },
   { num: "04", title: "Sumario administrativo en municipalidad" },
   { num: "05", title: "Hostigamiento, exclusión de funciones o menoscabo" },
   { num: "06", title: "Represalias por licencia médica" },
   { num: "07", title: "Personal Código del Trabajo en corporación municipal" },
-  { num: "08", title: "Acoso laboral y/o sexual — Ley Karin" },
+  { num: "08", title: "Acoso laboral y/o sexual — Ley Karin", href: "/ley-karin" },
 ];
 
 const process = [
@@ -305,12 +305,15 @@ export default function App() {
         <h2>¿Cuál es tu situación?</h2>
         <p className="section-desc">Trabajo con personas del sector público y privado que enfrentan conflictos laborales. Si tu situación es alguna de estas, puedo ayudarte.</p>
         <div className="problems-grid">
-          {problems.map((p) => (
-            <div className="problem-card" key={p.num}>
-              <div className="problem-num">{p.num}</div>
-              <div className="problem-title">{p.title}</div>
-            </div>
-          ))}
+          {problems.map((problem) => {
+            const Card = problem.href ? "a" : "div";
+            return (
+              <Card className="problem-card" href={problem.href} key={problem.num}>
+                <div className="problem-num">{problem.num}</div>
+                <div className="problem-title">{problem.title}</div>
+              </Card>
+            );
+          })}
         </div>
       </section>
 
