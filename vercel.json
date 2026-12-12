@@ -3,7 +3,9 @@
   "outputDirectory": "build",
   "framework": null,
   "routes": [
-    { "src": "/simon/?$", "dest": "/simon.html" },
+    { "src": "/eduardo/?$", "dest": "/eduardo.html" },
+    { "src": "/simon(?:/|[.]html)?$", "status": 301, "headers": { "Location": "/eduardo" } },
+    { "src": "/simon[.]vcf$", "dest": "/eduardo.vcf" },
     { "src": "/ley-karin/?$", "dest": "/ley-karin.html" },
     { "src": "/no-renovacion/?$", "dest": "/no-renovacion.html" },
     { "src": "/despidos/?$", "dest": "/despidos.html" },
