@@ -3,6 +3,7 @@
   "outputDirectory": "build",
   "framework": null,
   "routes": [
+    { "src": "/simon/?$", "dest": "/simon.html" },
     { "src": "/ley-karin/?$", "dest": "/ley-karin.html" },
     { "src": "/no-renovacion/?$", "dest": "/no-renovacion.html" },
     { "src": "/despidos/?$", "dest": "/despidos.html" },
