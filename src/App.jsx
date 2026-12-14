@@ -450,7 +450,7 @@ export default function App() {
             <div className="footer-logo">LegalPressChile</div>
             <div className="footer-sub">Estudio jurídico laboral · Dirección de Eduardo Yévenes</div>
           </div>
-          <div className="footer-right">+56 9 5039 0399</div>
+          <div className="footer-right"><div>+56 9 5039 0399</div><div style={{marginTop:8}}>Av. Providencia 1208, oficina 207, segundo piso, Providencia, Santiago.</div><div>Atención presencial previa coordinación de hora.</div><a style={{color:"inherit"}} href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Providencia+1208,+Providencia,+Chile" target="_blank" rel="noreferrer">Ver ubicación en Google Maps</a></div>
         </div>
       </footer>
     </>
